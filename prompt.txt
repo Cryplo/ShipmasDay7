@@ -1,0 +1,74 @@
+Opus 4.5 Prompt
+You are a senior frontend engineer and product designer.
+Your task is to design and implement a small web experience called ReelCap using Next.js + TypeScript. This project represents the best moments of 2025 through shared internet culture.
+Core concept
+ReelCap is a year recap presented as a familiar, vertical reel-style interface.
+There are exactly 12 reels
+Each reel represents one month of 2025
+Each reel contains a single meme image (I will provide the images)
+No video, no audio, no autoplay
+The experience is about recognition and memory, not interaction or performance.
+Experience goals
+Instantly understandable
+Calm, deliberate, and nostalgic
+Feels archival, not flashy
+Usable in under 1 minute
+This is not a parody of Instagram — it is a quiet homage to how culture was consumed.
+Layout & interaction
+Target device: laptop / desktop web
+Vertical reel layout centered on screen
+Scroll or arrow keys to move between reels
+One reel visible at a time
+Subtle snap or easing between reels
+Each reel should display:
+Meme image (primary focus)
+Month label (small, unobtrusive)
+No captions, likes, comments, or engagement UI
+VERY IMPORTANT STYLE CONSTRAINTS
+This project MUST NOT be vibe-coded.
+Do NOT:
+Use neon colors, gradients, glow, or heavy shadows
+Mimic Instagram UI exactly
+Add icons for likes, comments, or sharing
+Use playful fonts, emojis, or novelty animations
+Add background music or sound effects
+Over-style transitions or effects
+The aesthetic should be:
+Neutral
+Clean
+Slightly archival
+Focused on the content, not the container
+Think: a quiet reel viewer, not a social app clone.
+Motion & polish
+Smooth, restrained transitions
+Light easing between reels
+No kinetic flourishes
+Motion should feel supportive, not expressive
+Respect prefers-reduced-motion.
+Technical constraints
+Framework: Next.js (App Router preferred)
+Language: TypeScript
+Images loaded locally (I will insert meme assets)
+No backend
+No authentication
+No analytics
+No third-party UI frameworks unless absolutely necessary
+File expectations
+Single main page
+Clean component separation
+Simple data structure mapping months → images
+Easy for me to swap meme images without touching layout logic
+Deliverables
+Inside the project directory, produce:
+A working Next.js app
+Clean, readable, non-overengineered code
+A minimal README.md explaining:
+What ReelCap is
+How to run locally
+How to replace meme images
+Intent
+ReelCap should feel like flipping through shared cultural moments from the year — fast, familiar, and reflective.
+Do not explain the memes.
+Do not gamify the experience.
+Let recognition do the work.
+Keep it simple. Keep it intentional.
