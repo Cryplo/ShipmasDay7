@@ -6,8 +6,34 @@ import ReelCard from "./ReelCard";
 
 export default function ReelViewer() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [audioStarted, setAudioStarted] = useState(false);
+
+  // Start audio on first user interaction
+  useEffect(() => {
+    const startAudio = () => {
+      if (!audioStarted && audioRef.current) {
+        audioRef.current.play().catch(() => {
+          // Autoplay blocked, will try again on next interaction
+        });
+        setAudioStarted(true);
+      }
+    };
+
+    window.addEventListener("click", startAudio, { once: true });
+    window.addEventListener("scroll", startAudio, { once: true });
+    window.addEventListener("keydown", startAudio, { once: true });
+    window.addEventListener("touchstart", startAudio, { once: true });
+
+    return () => {
+      window.removeEventListener("click", startAudio);
+      window.removeEventListener("scroll", startAudio);
+      window.removeEventListener("keydown", startAudio);
+      window.removeEventListener("touchstart", startAudio);
+    };
+  }, [audioStarted]);
 
   // Check for reduced motion preference
   useEffect(() => {
@@ -86,6 +112,9 @@ export default function ReelViewer() {
 
   return (
     <div className="relative h-screen w-screen flex items-center justify-center bg-ink">
+      {/* Background audio */}
+      <audio ref={audioRef} src="/memes/67.mp3" loop />
+
       {/* Main reel container */}
       <div
         ref={containerRef}
@@ -111,7 +140,7 @@ export default function ReelViewer() {
                 ? "bg-cream/80 scale-125"
                 : "bg-stone/40 hover:bg-stone/60"
             }`}
-            aria-label={`Go to ${reels[index].month}`}
+            aria-label={reels[index].isIntro ? "Go to intro" : reels[index].isOutro ? "Go to outro" : `Go to ${reels[index].month}`}
           />
         ))}
       </div>

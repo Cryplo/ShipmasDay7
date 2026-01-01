@@ -14,6 +14,52 @@ export default function ReelCard({ reel, isActive }: ReelCardProps) {
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
+  // Render intro card
+  if (reel.isIntro) {
+    return (
+      <div className="h-screen w-full snap-item flex items-center justify-center p-8">
+        <div className="relative w-full max-w-md aspect-[9/16] flex flex-col items-center justify-center">
+          <div
+            className={`text-center transition-all duration-700 ${
+              isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <p className="text-cream text-2xl md:text-3xl font-light tracking-wide whitespace-pre-line">
+              {reel.introText}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Render outro card
+  if (reel.isOutro) {
+    return (
+      <div className="h-screen w-full snap-item flex items-center justify-center p-8">
+        <div className="relative w-full max-w-md aspect-[9/16] flex flex-col items-center justify-center">
+          <div
+            className={`text-center transition-all duration-700 ${
+              isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <p className="text-cream text-2xl md:text-3xl font-light tracking-wide mb-8">
+              {reel.outroText}
+            </p>
+            <a
+              href={reel.outroButtonLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-8 py-3 bg-cream text-ink font-medium text-sm tracking-wide rounded-full hover:bg-cream/90 transition-colors duration-300"
+            >
+              {reel.outroButtonText}
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="h-screen w-full snap-item flex items-center justify-center p-8">
       <div className="relative w-full max-w-md aspect-[9/16] flex flex-col">
